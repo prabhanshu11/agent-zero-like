@@ -1,0 +1,26 @@
+# Claude Code Enhancement Harness - Python Dependencies
+
+# Core SDK
+claude-agent-sdk>=1.0.0
+
+# Async support (built into Python 3.11+)
+# asyncio is stdlib
+
+# Type hints (built into Python 3.9+)
+# typing is stdlib
+
+# CLI (built-in)
+# argparse is stdlib
+
+# Optional: Enhanced async
+aiofiles>=23.0.0
+
+# Optional: Environment management
+python-dotenv>=1.0.0
+
+# Optional: Logging
+structlog>=24.0.0
+
+# Optional: Testing
+pytest>=8.0.0
+pytest-asyncio>=0.23.0

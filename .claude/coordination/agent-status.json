@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-01-16T00:00:00Z",
+    "description": "Tracks active agents and their current state"
+  },
+  "agents": {
+    "researcher": {
+      "status": "idle",
+      "currentTask": null,
+      "sessionId": null,
+      "lastActive": null,
+      "tasksCompleted": 0
+    },
+    "architect": {
+      "status": "idle",
+      "currentTask": null,
+      "sessionId": null,
+      "lastActive": null,
+      "tasksCompleted": 0
+    },
+    "implementer": {
+      "status": "idle",
+      "currentTask": null,
+      "sessionId": null,
+      "lastActive": null,
+      "tasksCompleted": 0
+    },
+    "reviewer": {
+      "status": "idle",
+      "currentTask": null,
+      "sessionId": null,
+      "lastActive": null,
+      "tasksCompleted": 0
+    },
+    "tester": {
+      "status": "idle",
+      "currentTask": null,
+      "sessionId": null,
+      "lastActive": null,
+      "tasksCompleted": 0
+    },
+    "debugger": {
+      "status": "idle",
+      "currentTask": null,
+      "sessionId": null,
+      "lastActive": null,
+      "tasksCompleted": 0
+    },
+    "documenter": {
+      "status": "idle",
+      "currentTask": null,
+      "sessionId": null,
+      "lastActive": null,
+      "tasksCompleted": 0
+    },
+    "refactorer": {
+      "status": "idle",
+      "currentTask": null,
+      "sessionId": null,
+      "lastActive": null,
+      "tasksCompleted": 0
+    },
+    "security-auditor": {
+      "status": "idle",
+      "currentTask": null,
+      "sessionId": null,
+      "lastActive": null,
+      "tasksCompleted": 0
+    },
+    "devops": {
+      "status": "idle",
+      "currentTask": null,
+      "sessionId": null,
+      "lastActive": null,
+      "tasksCompleted": 0
+    }
+  },
+  "queue": {
+    "pending": 0,
+    "inProgress": 0,
+    "completed": 1,
+    "blocked": 0
+  },
+  "schema": {
+    "agentStatus": ["idle", "active", "paused", "error"],
+    "taskStatus": ["pending", "in_progress", "completed", "blocked"]
+  }
+}

@@ -1,0 +1,112 @@
+# Claude Code Enhancement Harness - Docker Compose
+#
+# Services:
+#   - harness: Main Claude Code sandbox
+#   - searxng: Private search engine (optional)
+#
+# Usage:
+#   docker-compose up -d
+#   docker-compose exec harness bash
+
+version: '3.8'
+
+services:
+  harness:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: claude-harness
+    hostname: claude-harness
+    volumes:
+      # Mount workspace for persistent data
+      - ../:/workspace
+      # Mount Claude Code config
+      - claude-config:/home/claude/.claude
+      # Optional: Mount SSH keys for git
+      # - ~/.ssh:/home/claude/.ssh:ro
+    environment:
+      # Claude Code configuration
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - CLAUDE_CODE_SANDBOX=1
+      - CLAUDE_CODE_LOG_LEVEL=info
+      # Node configuration
+      - NODE_ENV=production
+      - NODE_OPTIONS=--max-old-space-size=4096
+      # Python configuration
+      - PYTHONUNBUFFERED=1
+    networks:
+      - claude-network
+    stdin_open: true
+    tty: true
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 8G
+        reservations:
+          cpus: '1'
+          memory: 2G
+    # Security options
+    security_opt:
+      - no-new-privileges:true
+    # Read-only root filesystem (optional, stricter security)
+    # read_only: true
+    # tmpfs:
+    #   - /tmp
+    #   - /home/claude/.cache
+
+  # Optional: Private search engine
+  searxng:
+    image: searxng/searxng:latest
+    container_name: claude-searxng
+    hostname: searxng
+    volumes:
+      - searxng-data:/etc/searxng
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/
+    networks:
+      - claude-network
+    ports:
+      - "8080:8080"
+    profiles:
+      - search
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+
+  # Optional: ChromaDB for vector memory
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: claude-chromadb
+    hostname: chromadb
+    volumes:
+      - chromadb-data:/chroma/chroma
+    networks:
+      - claude-network
+    ports:
+      - "8000:8000"
+    profiles:
+      - memory
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+
+networks:
+  claude-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  claude-config:
+    driver: local
+  searxng-data:
+    driver: local
+  chromadb-data:
+    driver: local

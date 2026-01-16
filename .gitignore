@@ -1,0 +1,83 @@
+# Claude Code Enhancement Harness - Git Ignore
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+
+# Claude Code local files
+.claude/cache/
+.claude/sessions/
+.claude/coordination/results/
+CLAUDE.local.md
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+env/
+.eggs/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+
+# TypeScript
+dist/
+*.js.map
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+*.temp
+
+# Docker
+docker/.env
+
+# Logs
+logs/
+*.log
+audit.log
+
+# Build artifacts
+build/
+out/
+target/
+
+# Coverage
+coverage/
+.nyc_output/
+htmlcov/
+
+# Test
+.coverage
+coverage.xml
+*.cover

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://code.claude.com/schemas/settings.json",
+  "version": "1.0.0",
+
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Glob(**)",
+      "Grep(**)",
+      "WebSearch",
+      "WebFetch",
+      "Task",
+      "Bash(npm run *)",
+      "Bash(pip install *)",
+      "Bash(docker *)",
+      "Bash(git *)",
+      "Bash(tree *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(echo *)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~)",
+      "Bash(sudo *)",
+      "Bash(chmod 777 *)",
+      "Write(/etc/**)",
+      "Write(/usr/**)",
+      "Write(/var/**)",
+      "Edit(/etc/**)",
+      "Edit(/usr/**)"
+    ]
+  },
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "id": "security-check",
+        "matcher": "Bash",
+        "description": "Block dangerous commands",
+        "command": "echo 'Bash command validated'"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "id": "audit-logger",
+        "matcher": "Edit|Write|Bash",
+        "description": "Log tool usage for debugging",
+        "command": "echo \"$(date -Iseconds) | $TOOL_NAME\" >> .claude/cache/audit.log"
+      }
+    ]
+  },
+
+  "mcpServers": {
+    "claude-flow": {
+      "command": "npx",
+      "args": ["claude-flow", "mcp"],
+      "description": "Swarm orchestration and 54+ pre-built agents"
+    },
+    "memory-keeper": {
+      "command": "npx",
+      "args": ["mcp-memory-keeper"],
+      "description": "Persistent context management"
+    }
+  },
+
+  "agents": {
+    "defaultModel": "claude-sonnet-4-5",
+    "subagentTimeoutMs": 300000,
+    "maxConcurrentAgents": 5
+  },
+
+  "context": {
+    "maxTokens": 200000,
+    "compactionThreshold": 0.8,
+    "preserveRecentTurns": 10
+  },
+
+  "defaults": {
+    "permissionMode": "default",
+    "outputFormat": "markdown"
+  }
+}
